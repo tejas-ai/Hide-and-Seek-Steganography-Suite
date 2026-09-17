@@ -1,20 +1,23 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
-</div>
+# Hide and Seek — Steganography Suite
 
-# Run and deploy your AI Studio app
+Final-year cybersecurity project on least-significant-bit image steganography. Three things in one app: the working tool, the project report, and the viva preparation material.
 
-This contains everything you need to run your app locally.
+## Tool
 
-View your app in AI Studio: https://ai.studio/apps/drive/17B4AiDAcfRiBzsoiZQhlVeTlt-gy3g1E
+Encodes a message into the least significant bits of a carrier image and decodes it back out. Payload boundaries are marked with a terminator sentinel (`$$H&S_END$$`) so the decoder knows where the message ends instead of reading to the end of the pixel data. All processing happens client-side.
 
-## Run Locally
+## Report
 
-**Prerequisites:**  Node.js
+The written project report, rendered in the app rather than shipped as a separate document — sections with data-flow diagrams at level 0 and level 1, a use-case diagram, a class diagram and a sequence diagram.
 
+## Viva
 
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+Question-and-answer material for the project defence, kept alongside the code.
+
+## Stack
+
+React 19 · TypeScript · Vite
+
+## Limitations
+
+LSB embedding of this kind is detectable by statistical steganalysis — chi-square, RS and SPA attacks all target the bit-plane distribution the technique disturbs. It hides data from someone looking at the image, not from someone testing it.
